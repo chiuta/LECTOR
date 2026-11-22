@@ -3,7 +3,7 @@
   "slug": "lector",
   "name": "LECTOR — cărți citite cu voce tare",
   "version": "14.1.4",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "",
   "egress": [
     {
@@ -70,8 +70,8 @@
     "lang",
     "lector.lang"
   ],
-  "sizeBytes": 529031,
-  "sha256": "914b3cedbc300dac5ccf24d09f8d1e54c83d564b84b55484fdba1ab4f9511145",
+  "sizeBytes": 529091,
+  "sha256": "5829f9b739ac708358352ade36c610682b6a85035ab923f85aeecb6c2d0f55de",
   "csp": {
     "present": true,
     "directives": {
@@ -82,7 +82,8 @@
       "frame-src": "'none'",
       "img-src": "'self' data: blob:",
       "media-src": "'self' blob: data:",
-      "worker-src": "'self' blob: data:"
+      "worker-src": "'self' blob: data:",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "nerestricționat",
     "connect": "'self' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cas-bridge.xethub.hf.co https://tessdata.projectnaptha.com https://unpkg.com"
