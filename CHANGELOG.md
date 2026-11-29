@@ -1,5 +1,14 @@
 # Changelog
 
+## 14.2.0 — 2026-11-29
+
+- Nou: pauze reglabile pentru vocile sistemului (după propoziție, după paragraf, între capitole; Setări › „Pauze și viteză pe capitol”); pauza se anulează imediat la oprire sau la schimbarea poziției. Vocea neurală Piper nu folosește pauzele.
+- Nou: viteza de citire poate fi memorată separat pentru fiecare capitol al unei cărți (casetă în Setări; se salvează local, sub `lector.crate.<carte>`).
+- Nou: Media Session mai complet: titlul capitolului și al cărții în metadate, `playbackState` corect, comenzile stop și derulare ±3 propoziții. Dacă ecranul de blocare arată comenzile depinde de browser și de sistem (sinteza vocală a sistemului nu e un element audio): neverificat pe dispozitive reale.
+- Nou: lista vocilor românești disponibile pe acest browser (local/online, buton „Folosește”, „Reîncarcă lista”) sau un mesaj clar când nu există nicio voce ro-RO.
+- Textele noi au toate cele 8 limbi; cele șapte neromâne sunt traduse asistat de AI și așteaptă revizuirea nativă.
+- Test nou: `tests/pauze-voci.test.mjs` (sinteză vocală simulată în pagină).
+
 ## 14.1.4 — 2026-11-20
 
 - Bara fixă de jos (`#bar`) are acum `z-index: 20`: butonul de copiere a detaliilor pentru suport (`.foot button`, cu `opacity: .85`, deci strat propriu) se desena peste ea la derulare (constatat cu sonda de acoperire a bateriei adversariale, 20 noiembrie 2026)

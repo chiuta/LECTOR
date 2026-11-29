@@ -10,7 +10,7 @@ Făcut pentru ASFAN. Versiunea 12.
 
 **Aplicația live:** https://lector.chiuta.ro/
 
-_Versiune: 14.1.4 · Ultima actualizare: 2026-11-20_
+_Versiune: 14.2.0 · Ultima actualizare: 2026-11-29_
 
 ## Ce face
 

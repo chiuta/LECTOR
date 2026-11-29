@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "lector",
   "name": "LECTOR — cărți citite cu voce tare",
-  "version": "14.1.4",
-  "updated": "2026-11-22",
+  "version": "14.2.0",
+  "updated": "2026-11-29",
   "description": "",
   "egress": [
     {
@@ -70,8 +70,8 @@
     "lang",
     "lector.lang"
   ],
-  "sizeBytes": 529091,
-  "sha256": "5829f9b739ac708358352ade36c610682b6a85035ab923f85aeecb6c2d0f55de",
+  "sizeBytes": 542282,
+  "sha256": "8789fd8aa31acf378b6f5a01e165df2f424d9c1ffe4d9a027b3b06d93fd1bbbb",
   "csp": {
     "present": true,
     "directives": {
