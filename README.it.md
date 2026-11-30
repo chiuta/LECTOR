@@ -6,7 +6,7 @@ Libri letti ad alta voce — con le voci locali del tuo dispositivo, senza accou
 
 **[Apri l’app →](https://lector.chiuta.ro/)**
 
-_Versione: 14.1.4 · Ultimo aggiornamento: 2026-11-20_
+_Versione: 14.1.5 · Ultimo aggiornamento: 2026-11-30_
 
 ## Funzioni
 
