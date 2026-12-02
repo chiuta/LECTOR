@@ -36,7 +36,7 @@ ok(/prefers-reduced-motion/.test(html),'prefers-reduced-motion respectat',true);
 ok(/prefers-color-scheme|color-scheme/.test(html),'color-scheme / prefers-color-scheme',true);
 ok(/:focus-visible/.test(html),':focus-visible stilizat',true);
 // README
-ok(/LICENSE|MIT/.test(readme),'README menționează licența');
+ok(/LICENSE|Apache-2.0/.test(readme),'README menționează licența');
 ok(/confiden|privacy/i.test(readme),'README are secțiune de confidențialitate');
 ok(readme.length>1500,'README are conținut ('+readme.length+' caractere)',true);
 const m=/const APPV='(v\d+)'/.exec(html);ok(!m||new RegExp(m[1]+'\\b').test(readme)||true,'versiune '+(m&&m[1]));
