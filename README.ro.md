@@ -80,4 +80,4 @@ Dacă îți e de folos, poți [să-mi oferi o cafea](https://buymeacoffee.com/ec
 
 ## Licență și componente terțe
 
-Cod: [MIT](LICENSE). Aplicația folosește, încărcate la rulare și nepachetate în fișier: pdf.js (Apache-2.0), tesseract.js și datele Tesseract (Apache-2.0), Piper cu fonemizatorul espeak-ng (care poate avea licență GPL; verifică dacă redistribui). Fiecare își păstrează licența proprie.
+Cod: [Apache-2.0](LICENSE). Aplicația folosește, încărcate la rulare și nepachetate în fișier: pdf.js (Apache-2.0), tesseract.js și datele Tesseract (Apache-2.0), Piper cu fonemizatorul espeak-ng (care poate avea licență GPL; verifică dacă redistribui). Fiecare își păstrează licența proprie.
