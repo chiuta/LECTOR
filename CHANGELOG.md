@@ -1,5 +1,9 @@
 # Changelog
 
+## 14.1.7 — 2026-12-13
+
+- pdf.js 4.10.38 (Apache-2.0) este acum inclus în depozit (`vendor/pdfjs@4.10.38/`) și pus în memoria service worker-ului: PDF-urile cu text se citesc offline, fără descărcare la prima folosire. Rezerva CDN rămâne doar dacă fișierele locale lipsesc. Vezi `THIRD-PARTY-NOTICES.md`. OCR-ul și vocea Piper încă necesită internet la prima folosire.
+
 ## 14.1.5 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.

@@ -1,6 +1,6 @@
 {
   "cspExceptions": [
-    {"rule": "no-script-src", "reason": "pdf.js, motorul OCR și vocea neurală Piper se încarcă dinamic de la gazde externe, doar la cerere; script-src nu poate fi restrâns fără a le bloca. Rețeaua rămâne limitată prin connect-src."}
+    {"rule": "no-script-src", "reason": "motorul OCR și vocea neurală Piper (și rezerva pdf.js, doar dacă fișierele din vendor/ lipsesc) se încarcă dinamic de la gazde externe, doar la cerere; script-src nu poate fi restrâns fără a le bloca. Rețeaua rămâne limitată prin connect-src."}
   ],
-  "egressNote": "Citirea cu voce tare e offline (vocile dispozitivului). Rețeaua se folosește doar la cerere: pdf.js pentru PDF, OCR pentru PDF scanat și vocea neurală Piper."
+  "egressNote": "Citirea cu voce tare e offline (vocile dispozitivului), iar pdf.js 4.10.38 este inclus în depozit (vendor/), deci PDF-urile cu text se citesc fără internet. Rețeaua se folosește doar la cerere: OCR pentru PDF scanat (motor și date de limbă), vocea neurală Piper și, doar dacă fișierele locale lipsesc, o rezervă pdf.js de pe cdn.jsdelivr.net."
 }
