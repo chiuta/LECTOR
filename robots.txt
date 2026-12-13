@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lector.chiuta.ro/sitemap.xml
