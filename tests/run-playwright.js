@@ -1,18 +1,19 @@
 /* Rulează scenariile aplicației într-un motor de browser: node run-playwright.js <proiect> */
 // profilurile vin din projects.js
 const fs=require('fs'),path=require('path');
-const {start}=require('./serve');
+const {start,scenSource}=require('./serve');
 const APP=JSON.parse(fs.readFileSync(path.join(__dirname,'app.json'),'utf8'));
-const scen=fs.readFileSync(path.join(__dirname,'scen.js'),'utf8');
+const scen=scenSource();
 const name=process.argv[2]||'chromium';
 const {P}=require('./projects');
 const cfg=P[name];if(!cfg){console.error('proiect necunoscut:',name,'— alege dintre',Object.keys(P).join(', '));process.exit(2)}
 const outDir=path.join(__dirname,'results');fs.mkdirSync(outDir,{recursive:true});
 async function runScen(pg,phase){
-  return pg.evaluate(async({s,phase})=>{window.__res=undefined;window.__phase=phase;window.__done=r=>{window.__res=r};
-    const e=document.createElement('script');e.textContent='{'+s+'\n}';document.body.appendChild(e);
-    const t0=Date.now();while(window.__res===undefined&&Date.now()-t0<420000)await new Promise(r=>setTimeout(r,500));
-    return window.__res||{probe:{},R:[{n:'TIMEOUT scenariu',ok:false,d:'420s'}],errs:[]}},{s:scen,phase});
+  // scenariul se evaluează prin protocolul de depanare (nu ca <script> inline, nici cu eval): CSP-ul real al aplicației rămâne activ în timpul testului
+  await pg.evaluate(({phase})=>{window.__res=undefined;window.__phase=phase;window.__done=r=>{window.__res=r}},{phase});
+  await pg.evaluate('(()=>{'+scen+'\n;return 0})()');
+  return pg.evaluate(async()=>{const t0=Date.now();while(window.__res===undefined&&Date.now()-t0<420000)await new Promise(r=>setTimeout(r,500));
+    return window.__res||{probe:{},R:[{n:'TIMEOUT scenariu',ok:false,d:'420s'}],errs:[]}});
 }
 (async()=>{
   const srv=await start(0),base='http://127.0.0.1:'+srv.address().port+'/';
@@ -29,7 +30,7 @@ async function runScen(pg,phase){
     chk('fără defilare orizontală',lay.sw<=lay.cw+1,lay);
     chk('ținte tactile ≥ 32 px',lay.n===0,lay.small,true);
     // accesibilitate
-    try{await pg.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    try{await pg.evaluate(fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8')+'\n;0');/* prin protocolul de depanare: addScriptTag ar fi blocat de CSP (fără 'unsafe-inline') */
       const ax=await pg.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','best-practice']})).violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length})));
       chk('axe: fără încălcări grave',!ax.some(v=>v.impact==='serious'||v.impact==='critical'),ax);
       chk('axe: fără alte încălcări',ax.length===0,ax,true)}catch(e){chk('axe',false,String(e),true)}

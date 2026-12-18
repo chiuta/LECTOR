@@ -221,7 +221,7 @@ const jsErrs=a=>a.filter(e=>!NET.test(e)&&!/ResizeObserver loop/.test(e));
   /* 12. Axe în mai multe stări (întunecat, mobil, limbi) */
   {try{const axe=require.resolve('axe-core/axe.min.js');
    for(const [lab,view,scheme] of [['mobil întunecat',{width:390,height:844},'dark'],['desktop luminos',{width:1280,height:800},'light'],['tabletă',{width:768,height:1024},'light']]){
-    const {ctx,pg}=await fresh(br,{viewport:view,colorScheme:scheme});await pg.goto(base);await pg.waitForTimeout(1200);await pg.addScriptTag({path:axe});
+    const {ctx,pg}=await fresh(br,{viewport:view,colorScheme:scheme});await pg.goto(base);await pg.waitForTimeout(1200);await pg.evaluate(require('fs').readFileSync(axe,'utf8')+'\n;0');/* prin protocolul de depanare: addScriptTag ar fi blocat de CSP (fără 'unsafe-inline') */
     const ax=await pg.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa','best-practice']})).violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length})));
     chk(`axe ${lab}: fără încălcări grave`,!ax.some(v=>v.impact==='serious'||v.impact==='critical'),ax);
     chk(`axe ${lab}: contrast`,!ax.some(v=>v.id==='color-contrast'),ax.filter(v=>v.id==='color-contrast'),true);

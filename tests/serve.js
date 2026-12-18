@@ -3,10 +3,15 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const T=__dirname,ROOT=path.resolve(T,'..');
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.wasm':'application/wasm','.gz':'application/octet-stream','.mp4':'video/mp4','.m4a':'audio/mp4','.pdf':'application/pdf','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','.epub':'application/epub+zip','.css':'text/css','.svg':'image/svg+xml','.txt':'text/plain'};
 const ALLOW=new Set(['index.html','sw.js','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','CNAME','README.md']);
+/* scen.js nu folosește eval (CSP-ul aplicației nu are 'unsafe-eval'): conținutul din common.js (const → var, ca să rămână în scopul funcției async) se inserează în locul markerului */
+function scenSource(){
+  const common=fs.readFileSync(path.join(T,'common.js'),'utf8').replace(/\bconst /g,'var ');
+  const s=fs.readFileSync(path.join(T,'scen.js'),'utf8');
+  if(!s.includes('/*@COMMON*/'))throw new Error('scen.js: lipsește markerul /*@COMMON*/');
+  return s.replace('/*@COMMON*/',()=>common)}
 function resolve(u){
   if(u==='/'||u==='')u='/index.html';
   if(u==='/__runner.html')return path.join(T,'runner.html');
-  if(u==='/__scen.js')return path.join(T,'scen.js');
   if(u==='/__app.json')return path.join(T,'app.json');
   if(u==='/common.js')return path.join(T,'common.js');
   if(u.startsWith('/assets/'))return path.join(T,u);
@@ -19,6 +24,7 @@ function start(port){
       const name=(url.searchParams.get('name')||'device').replace(/[^\w.-]/g,'_');let body=[];
       req.on('data',c=>body.push(c));req.on('end',()=>{fs.mkdirSync(path.join(T,'results'),{recursive:true});fs.writeFileSync(path.join(T,'results',name+'.json'),Buffer.concat(body));res.writeHead(204);res.end()});return}
     if(url.pathname==='/__ping'){res.writeHead(200);res.end('ok');return}
+    if(url.pathname==='/__scen.js'){const b=Buffer.from(scenSource());res.writeHead(200,{'Content-Type':MIME['.js'],'Cache-Control':'no-store','Content-Length':b.length});res.end(b);return}
     let f;try{f=resolve(decodeURIComponent(url.pathname))}catch(e){f=null}
     if(!f||f.includes('\0')||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end('not found');return}
     const st=fs.statSync(f),h={'Content-Type':MIME[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store','Accept-Ranges':'bytes'};
@@ -26,5 +32,5 @@ function start(port){
     if(rg){const a=rg[1]?+rg[1]:0,b=rg[2]?Math.min(+rg[2],st.size-1):st.size-1;res.writeHead(206,{...h,'Content-Range':`bytes ${a}-${b}/${st.size}`,'Content-Length':b-a+1});fs.createReadStream(f,{start:a,end:b}).pipe(res);return}
     res.writeHead(200,{...h,'Content-Length':st.size});fs.createReadStream(f).pipe(res)});
   return new Promise(ok=>srv.listen(port,'0.0.0.0',()=>ok(srv)))}
-module.exports={start};
+module.exports={start,scenSource};
 if(require.main===module){start(+process.argv[2]||8765).then(s=>console.log('server la http://localhost:'+s.address().port+'/'))}

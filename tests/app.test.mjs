@@ -17,7 +17,7 @@ const meta = (n) => (html.match(new RegExp('<meta name="' + n + '" content="([^"
 let appjson = {}; try { appjson = JSON.parse(fs.readFileSync(path.join(DIR, "app.json"), "utf8")); } catch {}
 check("metas application-version și last-updated prezente", !!meta("application-version") && /^\d{4}-\d{2}-\d{2}$/.test(meta("last-updated") || ""), [meta("application-version"), meta("last-updated")]);
 check("app.json: versiunea coincide cu meta", appjson.version === meta("application-version"), [appjson.version, meta("application-version")]);
-check("CSP prezent, fără 'unsafe-eval'", /Content-Security-Policy/.test(html) && !/unsafe-eval/.test(html));
+check("CSP prezent, fără 'unsafe-eval'", /Content-Security-Policy/.test(html) && !/'unsafe-eval'/.test(html));
 const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"]});
 const net = [], errs = [];
 async function open(w = 1100) {

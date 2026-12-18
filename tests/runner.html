@@ -9,7 +9,8 @@ const o=document.getElementById('o'),f=document.getElementById('f');const log=t=
 const loadF=()=>new Promise(r=>{f.onload=()=>r();f.src='/?t='+Date.now()});
 const reloadF=()=>new Promise(r=>{f.onload=()=>r();f.contentWindow.location.reload()});
 async function runScen(phase){const w=f.contentWindow;w.__res=undefined;w.__phase=phase;w.__skipOcr=SKIP;w.__done=r=>{w.__res=r};
-  const sc=await (await fetch('/__scen.js')).text();const s=w.document.createElement('script');s.textContent='{'+sc+'\n}';w.document.body.appendChild(s);
+  const sc=await (await fetch('/__scen.js')).text();/* script extern blob: (permis de CSP-ul aplicației), nu inline: aplicația nu are 'unsafe-inline' */
+  const s=w.document.createElement('script');s.src=URL.createObjectURL(new Blob(['{'+sc+'\n}'],{type:'text/javascript'}));w.document.body.appendChild(s);
   const t0=Date.now();while(w.__res===undefined&&Date.now()-t0<900000)await new Promise(r=>setTimeout(r,500));
   return w.__res||{probe:{},R:[{n:'TIMEOUT scenariu',ok:false,d:'900s'}],errs:[]}}
 (async()=>{const rep={name:NAME,ua:navigator.userAgent,screen:[screen.width,screen.height],dpr:devicePixelRatio,secure:isSecureContext,R:[]};

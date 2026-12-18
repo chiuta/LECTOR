@@ -28,13 +28,15 @@
       "host": "cdn.jsdelivr.net",
       "via": [
         "csp:connect-src",
+        "csp:script-src",
         "src="
       ]
     },
     {
       "host": "cdnjs.cloudflare.com",
       "via": [
-        "csp:connect-src"
+        "csp:connect-src",
+        "csp:script-src"
       ]
     },
     {
@@ -70,14 +72,15 @@
     "lang",
     "lector.lang"
   ],
-  "sizeBytes": 584257,
-  "sha256": "609891f0390b28e227ecc74909cccfa68a8a426b093335e5706638a400b65914",
+  "sizeBytes": 585505,
+  "sha256": "2a49f6a532a254fc2537ba210faab5f74fa76bd3f724a6a6676dffd6a0cd6f86",
   "csp": {
     "present": true,
     "directives": {
       "object-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
+      "script-src": "'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-simd-lstm.wasm.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-lstm.wasm.js https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/ https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/ sha256×5",
       "connect-src": "'self' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cas-bridge.xethub.hf.co https://tessdata.projectnaptha.com https://unpkg.com",
       "frame-src": "'none'",
       "img-src": "'self' data: blob:",
@@ -85,7 +88,7 @@
       "worker-src": "'self' blob: data:",
       "upgrade-insecure-requests": "''"
     },
-    "scriptInline": "nerestricționat",
+    "scriptInline": "hash",
     "connect": "'self' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cas-bridge.xethub.hf.co https://tessdata.projectnaptha.com https://unpkg.com"
   },
   "features": {
@@ -132,12 +135,6 @@
     ]
   },
   "selfSerializing": false,
-  "cspExceptions": [
-    {
-      "rule": "no-script-src",
-      "reason": "motorul OCR și vocea neurală Piper (și rezerva pdf.js, doar dacă fișierele din vendor/ lipsesc) se încarcă dinamic de la gazde externe, doar la cerere; script-src nu poate fi restrâns fără a le bloca. Rețeaua rămâne limitată prin connect-src."
-    }
-  ],
   "egressNote": "Citirea cu voce tare e offline (vocile dispozitivului), iar pdf.js 4.10.38 este inclus în depozit (vendor/), deci PDF-urile cu text se citesc fără internet. Rețeaua se folosește doar la cerere: OCR pentru PDF scanat (motor și date de limbă), vocea neurală Piper și, doar dacă fișierele locale lipsesc, o rezervă pdf.js de pe cdn.jsdelivr.net.",
   "quality": {
     "scores": {

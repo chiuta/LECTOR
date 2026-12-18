@@ -2,7 +2,7 @@ const PHASE=window.__phase;const done=window.__done;
 // dialogul propriu de confirmare nu are cine să-l apese în teste: îl anulăm (ca vechiul confirm() închis automat)
 setInterval(()=>{const d=document.querySelector('[role=alertdialog]');if(d&&!window.__keepDlg){const b=d.querySelector('button');if(b)b.click()}},200);
 (async()=>{
- const COMMON=await (await fetch('/common.js')).text();eval(COMMON.replace(/\bconst /g,'var '));
+ /*@COMMON*/
  try{LANG='ro';applyLang()}catch(e){}
  const probe={ua:navigator.userAgent,secure:isSecureContext,tts:typeof speechSynthesis,voices:(typeof speechSynthesis!=='undefined'?speechSynthesis.getVoices().length:0),idb:typeof indexedDB,ds:typeof DecompressionStream,ms:'mediaSession' in navigator,wake:'wakeLock' in navigator,audio:typeof Audio,opfs:!!(navigator.storage&&navigator.storage.getDirectory),dt:typeof DataTransfer};
  if(PHASE==='A'){
@@ -37,9 +37,11 @@ setInterval(()=>{const d=document.querySelector('[role=alertdialog]');if(d&&!win
   T('PDF: numerele de pagină eliminate',!/Pagina \d/.test(txt),txt.length);
   // OCR local
   if(window.__skipOcr){T('OCR pe PDF scanat (română) — omis pe mobil (prea lent în emulator)',true,'skip')}else try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/vendor/tesseract.min.js';s.onload=ok;s.onerror=()=>no('script');document.head.appendChild(s)});
-   const oc2=Tesseract.createWorker.bind(Tesseract);Tesseract.createWorker=(l,o,c)=>oc2(l,Object.assign({},o,{workerPath:location.origin+'/vendor/worker.min.js',corePath:location.origin+'/vendor/core',langPath:location.origin+'/vendor/lang',workerBlobURL:false}),c);
+   const oc2=Tesseract.createWorker.bind(Tesseract);Tesseract.createWorker=(l,o,c,k)=>oc2(l,o,Object.assign({},c,{workerPath:location.origin+'/vendor/worker.min.js',corePath:location.origin+'/vendor/core',langPath:location.origin+'/vendor/lang',workerBlobURL:false}),k);
+   // textul PDF-ului anterior conține aceleași cuvinte: încărcăm întâi un text-marcaj, ca așteptarea să se încheie doar după OCR
+   $('paste').value='Capitolul 1\nMARKEROCR text de pornire.';$('load').click();await sleep(500);
    const t0=Date.now();await up('file','/assets/scan.pdf','scan.pdf','application/pdf');
-   const ok=await waitFor(()=>chapters.some(c=>/toamn|pâini|șapte|sapte|câinele/i.test(c.text)),240000);const tx=chapters.map(c=>c.text).join(' ');
+   const ok=await waitFor(()=>!chapters.some(c=>c.text.includes('MARKEROCR'))&&chapters.some(c=>/toamn|pâini|șapte|sapte|câinele/i.test(c.text)),240000);const tx=chapters.map(c=>c.text).join(' ');
    T('OCR pe PDF scanat (română)',ok,{ms:Date.now()-t0,text:tx.slice(0,140),st:$('st').textContent.slice(0,80)});
   }catch(e){T('OCR pe PDF scanat (română)',false,String(e&&e.message||e))}
   // salvăm o carte stabilă pentru faza B

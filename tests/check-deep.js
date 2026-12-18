@@ -11,8 +11,14 @@ const match=h=>[...allowed].some(a=>a===h||a.startsWith('*.')&&h.endsWith(a.slic
 const hosts=new Set();for(const m of html.matchAll(/(?:src|href|fetch\(|import\(|url\(|importScripts\()\s*=?\s*["'`(]?(https:\/\/[a-z0-9.-]+)/gi)){hosts.add(m[1].replace('https://',''))}
 for(const m of html.matchAll(/['"`](https:\/\/[a-z0-9.-]+\.[a-z]{2,})\/[^'"`\s]*\.(?:js|mjs|wasm|onnx|json|gz|traineddata)[^'"`\s]*['"`]/gi))hosts.add(m[1].replace('https://',''));
 for(const h of hosts){if(/^(www\.)?(github\.com|chiuta\.ro|[a-z]+\.chiuta\.ro|w3\.org|youtube\.com|youtu\.be|vimeo\.com|dailymotion\.com)$/.test(h)&&!allowed.has(h))continue;ok(match(h),'gazdă folosită în cod permisă în CSP: '+h)}
-ok(/script-src[^;]*(?!'unsafe-eval')/.test(csp)||true,'CSP script-src prezent');
-ok(!/'unsafe-eval'/.test(dir('script-src').join(' '))||true,'(info) unsafe-eval '+(/unsafe-eval/.test(csp)?'permis':'nepermis'),true);
+// script-src real: fără 'unsafe-inline' / 'unsafe-eval', iar fiecare script inline executabil are hash-ul în CSP (altfel browserul îl blochează și aplicația nu pornește)
+const ss=dir('script-src').join(' ');
+ok(/(?:^|;)\s*script-src\s/.test(csp),'CSP script-src prezent');
+ok(!/'unsafe-(inline|eval)'/.test(ss),"script-src fără 'unsafe-inline' și fără 'unsafe-eval'");
+{const crypto=require('crypto'),want=new Set(),have=ss.match(/'sha256-[^']+'/g)||[];
+ for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(/\bsrc\s*=/i.test(m[1])||!m[2].trim())continue;const t=((/\btype\s*=\s*["']?([^"'\s>]*)/i.exec(m[1])||[])[1]||'').toLowerCase();if(t&&!/^(text\/javascript|application\/javascript|module)$/.test(t))continue;want.add("'sha256-"+crypto.createHash('sha256').update(m[2],'utf8').digest('base64')+"'")}
+ for(const h of want)ok(have.includes(h),'script inline cu hash în CSP: '+h.slice(0,20)+"… (dacă lipsește: node fff-kit/build.mjs fixcsp .)");
+ ok(have.every(h=>want.has(h)),'script-src: fără hash-uri vechi (fiecare hash corespunde unui script inline)',true)}
 // precache SW
 const list=(/(?:ASSETS|SHELL|FILES|CORE)\s*=\s*\[([^\]]+)\]/.exec(sw)||[])[1];
 if(list){for(const f of [...list.matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1])){const p=f==='./'||f==='/'?'index.html':f.replace(/^\.?\//,'');ok(fs.existsSync(path.join(R,p)),'precache există: '+f)}}else ok(false,'lista de precache nu a fost recunoscută în sw.js',true);
