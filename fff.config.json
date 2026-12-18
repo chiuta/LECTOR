@@ -1,6 +1,20 @@
 {
-  "cspExceptions": [
-    {"rule": "no-script-src", "reason": "motorul OCR și vocea neurală Piper (și rezerva pdf.js, doar dacă fișierele din vendor/ lipsesc) se încarcă dinamic de la gazde externe, doar la cerere; script-src nu poate fi restrâns fără a le bloca. Rețeaua rămâne limitată prin connect-src."}
-  ],
-  "egressNote": "Citirea cu voce tare e offline (vocile dispozitivului), iar pdf.js 4.10.38 este inclus în depozit (vendor/), deci PDF-urile cu text se citesc fără internet. Rețeaua se folosește doar la cerere: OCR pentru PDF scanat (motor și date de limbă), vocea neurală Piper și, doar dacă fișierele locale lipsesc, o rezervă pdf.js de pe cdn.jsdelivr.net."
+ "cspExceptions": [
+  {
+   "rule": "no-script-src",
+   "reason": "motorul OCR și vocea neurală Piper (și rezerva pdf.js, doar dacă fișierele din vendor/ lipsesc) se încarcă dinamic de la gazde externe, doar la cerere; script-src nu poate fi restrâns fără a le bloca. Rețeaua rămâne limitată prin connect-src."
+  }
+ ],
+ "egressNote": "Citirea cu voce tare e offline (vocile dispozitivului), iar pdf.js 4.10.38 este inclus în depozit (vendor/), deci PDF-urile cu text se citesc fără internet. Rețeaua se folosește doar la cerere: OCR pentru PDF scanat (motor și date de limbă), vocea neurală Piper și, doar dacă fișierele locale lipsesc, o rezervă pdf.js de pe cdn.jsdelivr.net.",
+ "quality": {
+  "scores": {
+   "perf": 78,
+   "a11y": 100,
+   "bp": 96,
+   "seo": 100
+  },
+  "date": "2026-12-18",
+  "tool": "Lighthouse 12.8.2",
+  "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+ }
 }
