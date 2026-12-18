@@ -70,8 +70,8 @@
     "lang",
     "lector.lang"
   ],
-  "sizeBytes": 582586,
-  "sha256": "9fd5be0c3e3446a5ccae97d5ae53ed00a18b34c0dc102977cd4330a43352d9a0",
+  "sizeBytes": 584201,
+  "sha256": "05df4727b4f175e5c87f2a8bbc9fcd135e9082e0282a09ae28111676108ab636",
   "csp": {
     "present": true,
     "directives": {
