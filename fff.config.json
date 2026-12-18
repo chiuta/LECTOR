@@ -8,9 +8,9 @@
  "egressNote": "Citirea cu voce tare e offline (vocile dispozitivului), iar pdf.js 4.10.38 este inclus în depozit (vendor/), deci PDF-urile cu text se citesc fără internet. Rețeaua se folosește doar la cerere: OCR pentru PDF scanat (motor și date de limbă), vocea neurală Piper și, doar dacă fișierele locale lipsesc, o rezervă pdf.js de pe cdn.jsdelivr.net.",
  "quality": {
   "scores": {
-   "perf": 78,
+   "perf": 82,
    "a11y": 100,
-   "bp": 96,
+   "bp": 100,
    "seo": 100
   },
   "date": "2026-12-18",
