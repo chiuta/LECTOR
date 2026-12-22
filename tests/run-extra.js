@@ -2,10 +2,11 @@
    Rezistență (API-uri lipsă, stocare stricată), ecrane, limbi, tastatură, offline, monkey test. */
 const fs=require('fs'),path=require('path');
 const {start}=require('./serve');
-const {P}=require('./projects');
+const {P,useHttps}=require('./projects');
 const APP=JSON.parse(fs.readFileSync(path.join(__dirname,'app.json'),'utf8'));
 const name=process.argv[2]||'chromium';
 const cfg=P[name];if(!cfg){console.error('proiect necunoscut:',name);process.exit(2)}
+const https=useHttps(cfg);
 const outDir=path.join(__dirname,'results');fs.mkdirSync(outDir,{recursive:true});
 const LANGS=['ro','en','fr','de','es','it','hu'];
 const res={project:name,app:APP.app,checks:[]};
@@ -47,7 +48,7 @@ const OVERFLOW=()=>{const de=document.documentElement,vw=de.clientWidth;
  return{sw:de.scrollWidth,cw:vw,off:out.slice(0,6),n:out.length}};
 
 async function fresh(br,extra,init){
- const ctx=await br.newContext({...cfg.ctx,acceptDownloads:true,...(extra||{})});
+ const ctx=await br.newContext({...cfg.ctx,acceptDownloads:true,ignoreHTTPSErrors:https,...(extra||{})});
  const pg=await ctx.newPage();const errs=[],cons=[];
  pg.on('pageerror',e=>errs.push(String(e&&e.message||e).slice(0,250)));
  pg.on('console',m=>{if(m.type()==='error')cons.push(m.text().slice(0,200))});
@@ -58,7 +59,7 @@ async function fresh(br,extra,init){
 const jsErrs=a=>a.filter(e=>!NET.test(e)&&!/ResizeObserver loop/.test(e));
 
 (async()=>{
- const srv=await start(0),base='http://127.0.0.1:'+srv.address().port+'/';
+ const srv=await start(0,{https}),base=srv.base;
  const br=await cfg.b.launch(cfg.opt);
  res.ua=await br.version();
  try{

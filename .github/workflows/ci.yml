@@ -72,6 +72,23 @@ jobs:
         if: runner.os == 'Linux'
         run: printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99-retea >/dev/null
       - run: npx playwright install --with-deps ${{ matrix.install }}
+      - name: Autoritate de test de încredere pentru WebKit (Linux)
+        if: matrix.install == 'webkit' && runner.os == 'Linux'
+        continue-on-error: true # fără ea, testele rămân pe certificat ignorat (service worker-ul se activează intermitent)
+        run: |
+          node tls.js "$RUNNER_TEMP/lector-cert"
+          sudo cp "$RUNNER_TEMP/lector-cert/ca.pem" /usr/local/share/ca-certificates/lector-test-ca.crt
+          sudo update-ca-certificates
+          openssl verify -CAfile /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/lector-cert/server.pem"
+          echo "LECTOR_CERT_DIR=$RUNNER_TEMP/lector-cert" >> "$GITHUB_ENV"
+      - name: Autoritate de test de încredere pentru WebKit (macOS)
+        if: matrix.install == 'webkit' && runner.os == 'macOS'
+        continue-on-error: true # fără ea, testele rămân pe certificat ignorat (service worker-ul se activează intermitent)
+        run: |
+          node tls.js "$RUNNER_TEMP/lector-cert"
+          sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain "$RUNNER_TEMP/lector-cert/ca.pem"
+          security verify-cert -c "$RUNNER_TEMP/lector-cert/server.pem" -p ssl -s 127.0.0.1
+          echo "LECTOR_CERT_DIR=$RUNNER_TEMP/lector-cert" >> "$GITHUB_ENV"
       - run: node prepare.js
       - run: node run-playwright.js ${{ matrix.project }}
       - name: Rezultate
@@ -119,6 +136,23 @@ jobs:
         if: runner.os == 'Linux'
         run: printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99-retea >/dev/null
       - run: npx playwright install --with-deps ${{ matrix.install }}
+      - name: Autoritate de test de încredere pentru WebKit (Linux)
+        if: matrix.install == 'webkit' && runner.os == 'Linux'
+        continue-on-error: true # fără ea, testele rămân pe certificat ignorat (service worker-ul se activează intermitent)
+        run: |
+          node tls.js "$RUNNER_TEMP/lector-cert"
+          sudo cp "$RUNNER_TEMP/lector-cert/ca.pem" /usr/local/share/ca-certificates/lector-test-ca.crt
+          sudo update-ca-certificates
+          openssl verify -CAfile /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/lector-cert/server.pem"
+          echo "LECTOR_CERT_DIR=$RUNNER_TEMP/lector-cert" >> "$GITHUB_ENV"
+      - name: Autoritate de test de încredere pentru WebKit (macOS)
+        if: matrix.install == 'webkit' && runner.os == 'macOS'
+        continue-on-error: true # fără ea, testele rămân pe certificat ignorat (service worker-ul se activează intermitent)
+        run: |
+          node tls.js "$RUNNER_TEMP/lector-cert"
+          sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain "$RUNNER_TEMP/lector-cert/ca.pem"
+          security verify-cert -c "$RUNNER_TEMP/lector-cert/server.pem" -p ssl -s 127.0.0.1
+          echo "LECTOR_CERT_DIR=$RUNNER_TEMP/lector-cert" >> "$GITHUB_ENV"
       - run: node prepare.js
       - name: Teste suplimentare (pas limitat la 10 min; durează de obicei 1–2 min)
         timeout-minutes: 10

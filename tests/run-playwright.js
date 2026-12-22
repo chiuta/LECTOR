@@ -5,7 +5,7 @@ const {start,scenSource}=require('./serve');
 const APP=JSON.parse(fs.readFileSync(path.join(__dirname,'app.json'),'utf8'));
 const scen=scenSource();
 const name=process.argv[2]||'chromium';
-const {P}=require('./projects');
+const {P,useHttps}=require('./projects');
 const cfg=P[name];if(!cfg){console.error('proiect necunoscut:',name,'— alege dintre',Object.keys(P).join(', '));process.exit(2)}
 const outDir=path.join(__dirname,'results');fs.mkdirSync(outDir,{recursive:true});
 async function runScen(pg,phase){
@@ -16,8 +16,8 @@ async function runScen(pg,phase){
     return window.__res||{probe:{},R:[{n:'TIMEOUT scenariu',ok:false,d:'420s'}],errs:[]}});
 }
 (async()=>{
-  const srv=await start(0),base='http://127.0.0.1:'+srv.address().port+'/';
-  const br=await cfg.b.launch(cfg.opt);const ctx=await br.newContext({...cfg.ctx,acceptDownloads:true});const pg=await ctx.newPage();
+  const https=useHttps(cfg),srv=await start(0,{https}),base=srv.base;
+  const br=await cfg.b.launch(cfg.opt);const ctx=await br.newContext({...cfg.ctx,acceptDownloads:true,ignoreHTTPSErrors:https});const pg=await ctx.newPage();
   const pageErrs=[];pg.on('pageerror',e=>pageErrs.push(String(e).slice(0,300)));pg.on('dialog',d=>d.dismiss().catch(()=>{}));
   const res={project:name,app:APP.app,ua:await br.version(),checks:[]};
   const chk=(n,ok,d,soft)=>res.checks.push({n,ok:!!ok,soft:!!soft,d:d===undefined?undefined:String(typeof d==='string'?d:JSON.stringify(d)).slice(0,300)});
