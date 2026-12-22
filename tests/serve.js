@@ -15,7 +15,8 @@ function resolve(u){
   if(u==='/__app.json')return path.join(T,'app.json');
   if(u==='/common.js')return path.join(T,'common.js');
   if(u.startsWith('/assets/'))return path.join(T,u);
-  if(u.startsWith('/vendor/'))return path.join(T,'.vendor',u.slice(8));
+  // /vendor/: bibliotecile de test din .vendor, altfel cele ale aplicației (vendor/ din rădăcină, precache-uite de sw.js)
+  if(u.startsWith('/vendor/')){const t=path.join(T,'.vendor',u.slice(8));return fs.existsSync(t)?t:path.join(ROOT,path.normalize(u))}
   const n=u.slice(1);return ALLOW.has(n)?path.join(ROOT,n):null}
 function start(port){
   const srv=http.createServer((req,res)=>{
