@@ -72,15 +72,15 @@
     "lang",
     "lector.lang"
   ],
-  "sizeBytes": 585505,
-  "sha256": "4134ec7b5158549743a05c1e3a65f50c2c4102d53c7689a5254cccfcf681f026",
+  "sizeBytes": 587943,
+  "sha256": "0c7207adbe1ba6b3965db1b3e1df4aa589346420ae678e8a15b2655ce70e0066",
   "csp": {
     "present": true,
     "directives": {
       "object-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
-      "script-src": "'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-simd-lstm.wasm.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-lstm.wasm.js https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/ https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/ sha256×5",
+      "script-src": "'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-simd-lstm.wasm.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-lstm.wasm.js https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/ https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/ sha256×6",
       "connect-src": "'self' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cas-bridge.xethub.hf.co https://tessdata.projectnaptha.com https://unpkg.com",
       "frame-src": "'none'",
       "img-src": "'self' data: blob:",
