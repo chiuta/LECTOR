@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "slug": "LECTOR",
+  "slug": "lector",
   "name": "LECTOR — cărți citite cu voce tare",
   "version": "14.1.7",
   "updated": "2026-12-13",
@@ -72,15 +72,15 @@
     "lang",
     "lector.lang"
   ],
-  "sizeBytes": 587963,
-  "sha256": "e48123024de00ba6b2c995a5cf67698cca481d348fa4be132e207cb3a855bbc3",
+  "sizeBytes": 588771,
+  "sha256": "ca4c924cc38b66e5718d6235735f448e439d3558c03185868ebc97a75a4c62ac",
   "csp": {
     "present": true,
     "directives": {
       "object-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
-      "script-src": "'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-simd-lstm.wasm.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-lstm.wasm.js https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/ https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/ sha256×6",
+      "script-src": "'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-simd-lstm.wasm.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/tesseract-core-lstm.wasm.js https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/ https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/ sha256×7",
       "connect-src": "'self' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cas-bridge.xethub.hf.co https://tessdata.projectnaptha.com https://unpkg.com",
       "frame-src": "'none'",
       "img-src": "'self' data: blob:",
