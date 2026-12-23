@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "lector",
   "name": "LECTOR — cărți citite cu voce tare",
-  "version": "14.1.7",
-  "updated": "2026-12-13",
+  "version": "14.1.8",
+  "updated": "2026-12-23",
   "description": "LECTOR: cărți citite cu voce tare, cu vocile locale ale dispozitivului. Deschide EPUB, DOCX, PDF, TXT sau HTML, fără cont și fără încărcare pe server.",
   "egress": [
     {
@@ -72,8 +72,8 @@
     "lang",
     "lector.lang"
   ],
-  "sizeBytes": 588771,
-  "sha256": "ca4c924cc38b66e5718d6235735f448e439d3558c03185868ebc97a75a4c62ac",
+  "sizeBytes": 591979,
+  "sha256": "992d78de56652306f05aafb536043d6dab0ed9dfaeb6d37a512a650021f32357",
   "csp": {
     "present": true,
     "directives": {

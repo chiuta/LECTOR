@@ -6,7 +6,7 @@ Books read aloud — with your device’s local voices, no account. One HTML fil
 
 **[Open the app →](https://lector.chiuta.ro/)**
 
-_Version: 14.1.6 · Last updated: 2026-12-13_
+_Version: 14.1.8 · Last updated: 2026-12-23_
 
 ## Features
 
