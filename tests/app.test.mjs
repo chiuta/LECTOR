@@ -49,7 +49,8 @@ async function open(w = 1100) {
   }
   check("limbi distincte în <html lang>: cel puțin " + MIN_LANGS, seen.size >= MIN_LANGS, [...seen]);
   const keys = await p.evaluate(() => Object.keys(localStorage));
-  check("toate cheile localStorage au prefixul „" + SLUG + "” sau „fff”", keys.every((k) => k.startsWith(SLUG) || k.startsWith("fff")), keys);
+  // excepție unică: marcajul migrării de o singură dată din <script id="slug-fix"> (slug cu majuscule → litere mici)
+  check("toate cheile localStorage au prefixul „" + SLUG + "” sau „fff”", keys.every((k) => k.startsWith(SLUG) || k.startsWith("fff") || k === "slugfix." + SLUG), keys);
   await ctx.close();
 }
 { // stocare ostilă: JSON invalid / tipuri greșite în toate cheile aplicației
