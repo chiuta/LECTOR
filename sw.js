@@ -1,5 +1,5 @@
 /* Service worker: învelișul aplicației + cache la rulare pentru bibliotecile externe (funcționare offline după prima folosire). */
-const V='v25';const SHELL='shell-'+V+'.u1',RT='rt-'+V;
+const V='v25';const SHELL='shell-'+V+'.ua9bb072c',RT='rt-'+V;
 const SHELL_FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./vendor/pdfjs@4.10.38/pdf.min.mjs','./vendor/pdfjs@4.10.38/pdf.worker.min.mjs'];
 const RT_HOSTS=['cdn.jsdelivr.net','tessdata.projectnaptha.com','huggingface.co','cdn-lfs.huggingface.co','cdn-lfs.hf.co','cas-bridge.xethub.hf.co','unpkg.com'];
 /*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});

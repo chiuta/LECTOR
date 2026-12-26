@@ -6,7 +6,7 @@ Hangosan felolvasott könyvek — az eszközöd helyi hangjaival, fiók nélkül
 
 **[Az alkalmazás megnyitása →](https://lector.chiuta.ro/)**
 
-_Verzió: 14.1.8 · Utolsó frissítés: 2026-12-23_
+_Verzió: 14.2.0 · Utolsó frissítés: 2026-12-26_
 
 ## Funkciók
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 14.2.0 — 2026-12-26
+
+- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
+
 ## 14.1.7 — 2026-12-13
 
 - pdf.js 4.10.38 (Apache-2.0) este acum inclus în depozit (`vendor/pdfjs@4.10.38/`) și pus în memoria service worker-ului: PDF-urile cu text se citesc offline, fără descărcare la prima folosire. Rezerva CDN rămâne doar dacă fișierele locale lipsesc. Vezi `THIRD-PARTY-NOTICES.md`. OCR-ul și vocea Piper încă necesită internet la prima folosire.

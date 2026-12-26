@@ -6,7 +6,7 @@ Bücher, laut vorgelesen — mit den lokalen Stimmen deines Geräts, ohne Konto.
 
 **[App öffnen →](https://lector.chiuta.ro/)**
 
-_Version: 14.1.8 · Zuletzt aktualisiert: 2026-12-23_
+_Version: 14.2.0 · Zuletzt aktualisiert: 2026-12-26_
 
 ## Funktionen
 

@@ -6,7 +6,7 @@ Des livres lus à voix haute — avec les voix locales de votre appareil, sans c
 
 **[Ouvrir l’application →](https://lector.chiuta.ro/)**
 
-_Version : 14.1.8 · Dernière mise à jour : 2026-12-23_
+_Version : 14.2.0 · Dernière mise à jour : 2026-12-26_
 
 ## Fonctionnalités
 
