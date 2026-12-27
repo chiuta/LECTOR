@@ -3,6 +3,10 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 mkdir -p results
+# HTTPS obligatoriu: Safari aplică upgrade-insecure-requests din CSP și pe http://localhost (bug WebKit 250776),
+# deci reîncărcarea aplicației din runner nu se termina niciodată și nu venea niciun raport.
+export LECTOR_HTTPS=1 LECTOR_CERT_DIR="${RUNNER_TEMP:-/tmp}/lector-cert"
+node tls.js "$LECTOR_CERT_DIR" || exit 1
 node serve.js 8765 & SRV=$!
 trap 'kill $SRV 2>/dev/null || true' EXIT
 sleep 2
@@ -21,9 +25,10 @@ PY
 echo "Simulator: $NAME iOS $RT ($UDID)"
 xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b
+xcrun simctl keychain "$UDID" add-root-cert "$LECTOR_CERT_DIR/ca.pem" || exit 1
 sleep 5
 LABEL="ios-${RT}"
-xcrun simctl openurl "$UDID" "http://localhost:8765/__runner.html?name=${LABEL}&skipocr=1"
+xcrun simctl openurl "$UDID" "https://localhost:8765/__runner.html?name=${LABEL}&skipocr=1"
 node wait-report.js "$LABEL" 1200
 RC=$?
 xcrun simctl io "$UDID" screenshot "results/${LABEL}.png" || true

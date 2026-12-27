@@ -42,4 +42,4 @@ function start(port,opts){
   const srv=secure?https.createServer({key:pair.key,cert:pair.cert},handle):http.createServer(handle);
   return new Promise(ok=>srv.listen(port,'0.0.0.0',()=>{srv.base=(secure?'https':'http')+'://127.0.0.1:'+srv.address().port+'/';ok(srv)}))}
 module.exports={start,scenSource};
-if(require.main===module){start(+process.argv[2]||8765).then(s=>console.log('server la http://localhost:'+s.address().port+'/'))}
+if(require.main===module){const https_=process.env.LECTOR_HTTPS==='1';start(+process.argv[2]||8765,{https:https_}).then(s=>console.log('server la '+(https_?'https':'http')+'://localhost:'+s.address().port+'/'))}
