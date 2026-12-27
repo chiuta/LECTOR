@@ -55,6 +55,7 @@ setInterval(()=>{const d=document.querySelector('[role=alertdialog]');if(d&&!win
   hookBlob();$('bkexp').click();await sleep(500);const blob=(window.__blobs||[]).filter(b=>b.type==='application/json').pop();T('copie de rezervă generată',!!blob&&blob.size>50,{size:blob&&blob.size});
   if(blob){const txt=await blob.text();const cnt=document.querySelectorAll('#lib .lib-item').length;
    for(const b of [...document.querySelectorAll('#lib .lib-item')]){const del=[...b.querySelectorAll('button')].pop();window.__keepDlg=true;del.click();for(let i=0;i<30&&!document.querySelector('[role=alertdialog]');i++)await sleep(100);const dd=document.querySelector('[role=alertdialog]');if(dd)dd.querySelectorAll('button')[1].click();window.__keepDlg=false;await sleep(300)}
+   await waitFor(()=>!document.querySelector('#lib .lib-item'),6000); // ștergerea e asincronă (IndexedDB); în emulator poate trece de 300 ms
    T('ștergere din bibliotecă',document.querySelectorAll('#lib .lib-item').length===0,{left:document.querySelectorAll('#lib .lib-item').length});
    const f=new File([txt],'b.json',{type:'application/json'});const dt=new DataTransfer();dt.items.add(f);$('bkfile').files=dt.files;$('bkfile').dispatchEvent(new Event('change',{bubbles:true}));
    const back=await waitFor(()=>document.querySelectorAll('#lib .lib-item').length>=cnt,6000);T('import restaurează biblioteca',!!back,{before:cnt,after:document.querySelectorAll('#lib .lib-item').length,note:$('libnote').textContent})}
