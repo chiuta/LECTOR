@@ -3,8 +3,9 @@ const fs=require('fs'),path=require('path');
 const R=path.resolve(__dirname,'..');
 const txt=['index.html','README.md'].filter(f=>fs.existsSync(path.join(R,f))).map(f=>fs.readFileSync(path.join(R,f),'utf8')).join('\n');
 // nu sunt linkuri: prefixe de URL completate în cod (…?url=, …/pdfjs-dist@, …/embed/) și adresele-model din placeholdere (serverul-tau.ro …).
+// cdnjs nu listează dosare (răspunde 404), deci …/ajax/libs/<pachet>/<versiune>/ e tot prefix: sursă CSP, Piper îi adaugă numele fișierelor onnxruntime.
 // Gazdele fără cale și fără „/” (surse CSP, egress) contează doar dacă răspund; chiuta.ro/ și linkurile cu cale rămân verificate strict.
-const PREFIX=/[=@?&#]$|^https:\/\/(player\.vimeo\.com\/video|www\.dailymotion\.com\/(embed\/)?video|www\.youtube-nocookie\.com\/embed)\/$/;
+const PREFIX=/[=@?&#]$|^https:\/\/(player\.vimeo\.com\/video|www\.dailymotion\.com\/(embed\/)?video|www\.youtube-nocookie\.com\/embed|cdnjs\.cloudflare\.com\/ajax\/libs\/[\w.-]+\/[\w.-]+)\/$/;
 const MODEL=/\/\/(serverul-tau\.ro|your-server\.com|votre-serveur\.fr|dein-server\.de|tu-servidor\.es|tuo-server\.it|sajat-szerver\.hu|o-teu-servidor\.pt)\//;
 const urls=[...new Set([...txt.matchAll(/https:\/\/[^\s"'<>)\]`]+/g)].map(m=>m[0].replace(/[.,;]+$/,'')))].filter(u=>!/\$\{|\{\}|\*\./.test(u)&&!/localhost|example\.com/.test(u)&&!PREFIX.test(u)&&!MODEL.test(u));
 (async()=>{let bad=0;
