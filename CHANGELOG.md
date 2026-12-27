@@ -1,5 +1,11 @@
 # Changelog
 
+## 14.2.1 — 2026-12-27
+
+- Vocea dispozitivului implicită (nu Piper) când vocile vin târziu; importul copiei unește în loc să suprascrie
+- Teste: ignoră avertismentul ResizeObserver loop (WebKit)
+- fff-kit 1.8.5: bara de zoom nu mai acoperă controale; anularea importului și sincronizarea nu mai pierd date.
+
 ## 14.2.0 — 2026-12-26
 
 - Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.

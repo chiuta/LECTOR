@@ -6,7 +6,7 @@ Libros leídos en voz alta — con las voces locales de tu dispositivo, sin cuen
 
 **[Abrir la aplicación →](https://lector.chiuta.ro/)**
 
-_Versión: 14.2.0 · Última actualización: 2026-12-26_
+_Versión: 14.2.1 · Última actualización: 2026-12-27_
 
 ## Funciones
 
